@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME BUNNY GAMING - Official Esports Channel</title>
+    <meta name="description" content="PRIME BUNNY GAMING - Home of Insane Highlights, Free Fire Montages, and Ultimate Gaming Tournaments. Subscribe for epic gaming content!">
+    <meta name="keywords" content="PRIME BUNNY, Gaming, Free Fire, Montages, Esports, Highlights, BGMI, Valorant">
+    <meta name="author" content="PRIME BUNNY GAMING">
+    <meta property="og:title" content="PRIME BUNNY GAMING">
+    <meta property="og:description" content="Home of Insane Highlights, Free Fire Montages, and Ultimate Gaming Tournaments.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://primebunnygaming.com">
+    
+    <style>
+        /* ============================================================
+                   SECTION 1: CSS VARIABLES & RESET
+                   ============================================================ */
+        
+        :root {
+            --bg-primary: #06060c;
+            --bg-secondary: #0a0a18;
+            --bg-panel: rgba(13, 13, 25, 0.85);
+            --bg-card: rgba(13, 13, 25, 0.75);
+            --bg-menu: rgba(13, 13, 25, 0.95);
+            --brand-red: #ff3344;
+            --brand-red-glow: rgba(255, 51, 68, 0.5);
+            --brand-blue: #0066ff;
+            --brand-blue-glow: rgba(0, 102, 255, 0.4);
+            --brand-green: #00ffaa;
+            --brand-green-glow: rgba(0, 255, 170, 0.3);
+            --brand-gold: #ffd700;
+            --brand-gold-glow: rgba(255, 215, 0, 0.5);
+            --text-primary: #ffffff;
+            --text-secondary: #a5a5cc;
+            --text-muted: #6a6a8a;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --shadow-light: rgba(0, 0, 0, 0.2);
+            --shadow-medium: rgba(0, 0, 0, 0.4);
+            --shadow-heavy: rgba(0, 0, 0, 0.6);
+            --font-primary: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 50%;
+            --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-medium: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --z-background: -10;
+            --z-header: 1000;
+            --z-menu: 1001;
+            --z-gate: 9999;
+        }
+
+        body.light-mode {
+            --bg-primary: #f0f0f5;
+            --bg-secondary: #e8e8ef;
+            --bg-panel: rgba(255, 255, 255, 0.9);
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-menu: rgba(255, 255, 255, 0.95);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #7a7a9a;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            --shadow-heavy: rgba(0, 0, 0, 0.2);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        ::selection {
+            background: var(--brand-red);
+            color: white;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--brand-red);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-blue);
+        }
+
+        /* ============================================================
+                   SECTION 2: ANIMATIONS & KEYFRAMES
+                   ============================================================ */
+
+        @keyframes rgb-border-flow {
+            0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+            25% { background-position: 100% 50%; filter: hue-rotate(90deg); }
+            50% { background-position: 200% 50%; filter: hue-rotate(180deg); }
+            75% { background-position: 300% 50%; filter: hue-rotate(270deg); }
+            100% { background-position: 400% 50%; filter: hue-rotate(360deg); }
+        }
+
+        @keyframes rgb-text-pulse {
+            0% { text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #0066ff, 0 0 80px #00ffaa; color: #ffffff; }
+            25% { text-shadow: 0 0 10px #0066ff, 0 0 20px #0066ff, 0 0 40px #00ffaa, 0 0 80px #ff0055; color: #ffffff; }
+            50% { text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa, 0 0 40px #ff0055, 0 0 80px #0066ff; color: #ffffff; }
+            75% { text-shadow: 0 0 10px #ff0055, 0 0 20px #0066ff, 0 0 40px #00ffaa, 0 0 80px #ff0055; color: #ffffff; }
+            100% { text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #0066ff, 0 0 80px #00ffaa; color: #ffffff; }
+        }
+
+        @keyframes hero-logo-glow {
+            0% { filter: drop-shadow(0 0 30px #ff0055) drop-shadow(0 0 60px #0066ff); }
+            33% { filter: drop-shadow(0 0 30px #0066ff) drop-shadow(0 0 60px #00ffaa); }
+            66% { filter: drop-shadow(0 0 30px #00ffaa) drop-shadow(0 0 60px #ff0055); }
+            100% { filter: drop-shadow(0 0 30px #ff0055) drop-shadow(0 0 60px #0066ff); }
+        }
+
+        @keyframes star-pop {
+            0% { transform: scale(1) rotate(0deg); }
+            30% { transform: scale(1.8) rotate(20deg); }
+            60% { transform: scale(0.8) rotate(-10deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes menu-slide {
+            0% { opacity: 0; transform: translateY(-15px) scale(0.95); pointer-events: none; }
+            100% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+        }
+
+        @keyframes gate-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.005); }
+        }
+
+        @keyframes ambient-glow {
+            0% { filter: drop-shadow(0 0 40px var(--brand-red-glow)) contrast(1.1); opacity: 0.15; }
+            50% { filter: drop-shadow(0 0 60px var(--brand-blue-glow)) contrast(1.2); opacity: 0.18; }
+            100% { filter: drop-shadow(0 0 40px var(--brand-green-glow)) contrast(1.1); opacity: 0.15; }
+        }
+
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+                   SECTION 3: AMBIENT BACKGROUND
+                   ============================================================ */
+
+        .bg-joystick-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: var(--z-background);
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.12;
+        }
+
+        .bg-joystick-container .joystick-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: grayscale(50%) contrast(1.2) brightness(0.6);
+            animation: ambient-glow 12s ease-in-out infinite alternate;
+        }
+
+        .bg-joystick-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255, 51, 68, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 102, 255, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(0, 255, 170, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* ============================================================
+                   SECTION 4: HEADER & NAVIGATION
+                   ============================================================ */
+
+        header {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, transparent 100%);
+            backdrop-filter: blur(20px) saturate(1.2);
+            -webkit-backdrop-filter: blur(20px) saturate(1.2);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: var(--z-header);
+            border-bottom: 1px solid var(--border-color);
+            transition: all var(--transition-medium);
+        }
+
+        header.scrolled {
+            background: var(--bg-primary);
+            box-shadow: 0 4px 30px var(--shadow-medium);
+            padding: 12px 6%;
+        }
+
+        .logo {
+            font-size: clamp(20px, 2.5vw, 30px);
+            font-weight: 900;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: color var(--transition-fast);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo .brand-icon {
+            font-size: 28px;
+        }
+
+        .logo span {
+            color: var(--brand-red);
+            position: relative;
+        }
+
+        .logo span::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--brand-red);
+            animation: rgb-border-flow 4s linear infinite;
+            background-size: 400% 100%;
+        }
+
+        /* ============================================================
+                   SECTION 5: 3-DOT MENU SYSTEM
+                   ============================================================ */
+
+        .menu-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 32px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+            letter-spacing: 2px;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .menu-btn .dot {
+            display: inline-block;
+            animation: rgb-text-pulse 3s linear infinite;
+            text-shadow: 0 0 10px #ff0055, 0 0 20px #0066ff;
+        }
+
+        .menu-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 52px;
+            background: var(--bg-menu);
+            backdrop-filter: blur(30px) saturate(1.5);
+            -webkit-backdrop-filter: blur(30px) saturate(1.5);
+            min-width: 250px;
+            border-radius: var(--radius-md);
+            padding: 8px 0;
+            box-shadow: 0 20px 60px var(--shadow-heavy), 0 0 0 1px var(--border-color);
+            z-index: var(--z-menu);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .menu-dropdown.open {
+            display: block;
+            animation: menu-slide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .menu-dropdown .menu-item {
+            padding: 12px 20px;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .menu-dropdown .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--brand-red);
+            transform: scaleY(0);
+            transition: transform var(--transition-fast);
+        }
+
+        .menu-dropdown .menu-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .menu-dropdown .menu-item:hover {
+            background: rgba(255, 51, 68, 0.08);
+            color: var(--brand-red);
+            padding-left: 24px;
+        }
+
+        .menu-dropdown .menu-item .icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-dropdown .menu-item .badge {
+            margin-left: auto;
+            background: var(--brand-red);
+            color: white;
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .menu-dropdown .menu-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 6px 15px;
+        }
+
+        .lang-submenu {
+            display: none;
+            padding-left: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        }
+
+        .lang-submenu.open {
+            display: block;
+            animation: menu-slide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lang-submenu .menu-item {
+            font-size: 13px;
+            padding: 8px 20px;
+            padding-left: 36px;
+        }
+
+        .lang-submenu .menu-item .check {
+            margin-left: auto;
+            color: var(--brand-red);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            gap: 16px;
+        }
+
+        .toggle-container span {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: #444;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            flex-shrink: 0;
+        }
+
+        .toggle-switch.active {
+            background: var(--brand-red);
+            box-shadow: 0 0 20px var(--brand-red-glow);
+        }
+
+        .toggle-switch .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-medium);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 25px;
+        }
+
+        /* ============================================================
+                   SECTION 6: SUBSCRIBE GATE OVERLAY
+                   ============================================================ */
+
+        #subscribeOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(6, 6, 12, 0.92);
+            backdrop-filter: blur(30px) saturate(1.5);
+            -webkit-backdrop-filter: blur(30px) saturate(1.5);
+            z-index: var(--z-gate);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 20px;
+        }
+
+        #subscribeOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.02);
+        }
+
+        .subscribe-gate-content {
+            text-align: center;
+            max-width: 580px;
+            width: 100%;
+            padding: 45px 35px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 2px solid transparent;
+            position: relative;
+            animation: gate-pulse 4s ease-in-out infinite;
+            box-shadow: 0 30px 80px var(--shadow-heavy);
+        }
+
+        .subscribe-gate-content::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff0055, #0066ff, #00ffaa, #ff0055, #0066ff, #00ffaa);
+            background-size: 400% 400%;
+            border-radius: calc(var(--radius-lg) + 3px);
+            z-index: -1;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+
+        .subscribe-gate-content .gate-icon {
+            font-size: 72px;
+            margin-bottom: 16px;
+            display: block;
+            animation: hero-logo-glow 3s linear infinite;
+        }
+
+        .subscribe-gate-content h1 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 900;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ff3344, #ffd700, #00ffaa, #0066ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rgb-border-flow 4s ease-in-out infinite;
+        }
+
+        .subscribe-gate-content p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .subscribe-gate-content .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 48px;
+            background: #ff0000;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all var(--transition-medium);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid transparent;
+        }
+
+        .subscribe-gate-content .youtube-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .subscribe-gate-content .subs-count {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .subscribe-gate-content .subs-count span {
+            color: var(--brand-gold);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* ============================================================
+                   SECTION 7: YOUTUBE STATS FLOATING BOX
+                   ============================================================ */
+
+        .youtube-stats-box {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px) saturate(1.3);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+            padding: 20px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px var(--shadow-heavy);
+            z-index: 999;
+            min-width: 130px;
+            text-align: center;
+            transition: all var(--transition-medium);
+        }
+
+        .youtube-stats-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0055, #0066ff, #00ffaa, #ff0055);
+            background-size: 400% 400%;
+            border-radius: calc(var(--radius-md) + 2px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+
+        .youtube-stats-box:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 15px 50px var(--shadow-heavy);
+        }
+
+        .youtube-stats-box .yt-icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .youtube-stats-box .stat-item {
+            margin: 8px 0;
+        }
+
+        .youtube-stats-box .stat-item .number {
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 800;
+            color: var(--brand-gold);
+            display: block;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .youtube-stats-box .stat-item .label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+
+        .youtube-stats-box .stat-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 8px 0;
+        }
+
+        .youtube-stats-box .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #ff0000;
+            border-radius: var(--radius-full);
+            animation: gate-pulse 1.5s ease-in-out infinite;
+            margin-right: 6px;
+        }
+
+        /* ============================================================
+                   SECTION 8: HERO SECTION
+                   ============================================================ */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center 30%, rgba(255, 51, 68, 0.04) 0%, var(--bg-primary) 70%);
+            padding: 100px 20px 60px;
+            transition: background var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-logo {
+            max-width: 600px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            animation: hero-logo-glow 4s linear infinite;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ff3344, #ffd700, #00ffaa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rgb-border-flow 6s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 1.5vw, 22px);
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 650px;
+            font-weight: 400;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            animation: slide-up 0.8s ease;
+        }
+
+        .btn-rgb-text {
+            display: inline-block;
+            font-size: clamp(18px, 2vw, 24px);
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            animation: rgb-text-pulse 3s linear infinite;
+            text-shadow: 
+                0 0 10px #ff0055,
+                0 0 20px #ff0055,
+                0 0 40px #0066ff,
+                0 0 80px #00ffaa;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-rgb-text::after {
+            content: '→';
+            display: inline-block;
+            margin-left: 12px;
+            transition: transform var(--transition-medium);
+        }
+
+        .btn-rgb-text:hover {
+            transform: scale(1.08);
+        }
+
+        .btn-rgb-text:hover::after {
+            transform: translateX(8px);
+        }
+
+        /* ============================================================
+                   SECTION 9: VIDEO LIBRARY GRID
+                   ============================================================ */
+
+        .section {
+            padding: 80px 6% 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 48px;
+            letter-spacing: 2px;
+            display: inline-block;
+            animation: rgb-text-pulse 3s linear infinite;
+            text-shadow: 
+                0 0 10px #ff0055,
+                0 0 20px #ff0055,
+                0 0 40px #0066ff,
+                0 0 80px #00ffaa;
+            position: relative;
+        }
+
+        .section-title span {
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0055, #0066ff, #00ffaa, #ff0055);
+            background-size: 400% 100%;
+            margin: 16px auto 0;
+            border-radius: 2px;
+            animation: rgb-border-flow 3s linear infinite;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+            animation: slide-up 0.6s ease;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px) saturate(1.2);
+            -webkit-backdrop-filter: blur(15px) saturate(1.2);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all var(--transition-medium);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            position: relative;
+            cursor: pointer;
+            animation: slide-up 0.6s ease backwards;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.1s; }
+        .video-card:nth-child(2) { animation-delay: 0.2s; }
+        .video-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .video-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0055, #0066ff, #00ffaa, #ff0055, #0066ff, #00ffaa);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: calc(var(--radius-md) + 2px);
+            opacity: 1;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 20px 50px var(--shadow-heavy);
+        }
+
+        .video-card .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .video-card .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-card .video-info {
+            padding: 20px 24px;
+            text-align: left;
+        }
+
+        .video-card .video-info .video-badge {
+            display: inline-block;
+            background: var(--brand-red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .video-card .video-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--text-primary);
+            transition: color var(--transition-fast);
+        }
+
+        .video-card .video-info .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* ============================================================
+                   SECTION 10: STATS & RATING
+                   ============================================================ */
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px) saturate(1.2);
+            -webkit-backdrop-filter: blur(15px) saturate(1.2);
+            padding: 36px 32px;
+            border-radius: var(--radius-md);
+            min-width: 240px;
+            flex: 1;
+            max-width: 340px;
+            border: 2px solid transparent;
+            position: relative;
+            transition: all var(--transition-medium);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            cursor: pointer;
+            animation: slide-up 0.6s ease backwards;
+        }
+
+        .stat-box:nth-child(1) { animation-delay: 0.1s; }
+        .stat-box:nth-child(2) { animation-delay: 0.2s; }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0055, #0066ff, #00ffaa, #ff0055, #0066ff, #00ffaa);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: calc(var(--radius-md) + 2px);
+            opacity: 1;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05) translateY(-6px);
+            box-shadow: 0 20px 50px var(--shadow-heavy);
+        }
+
+        .stat-box .stat-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-box h2 {
+            font-size: 28px;
+            color: var(--brand-red);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .stat-box p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color var(--transition-fast);
+        }
+
+        /* ============================================================
+                   SECTION 11: STAR RATING SYSTEM
+                   ============================================================ */
+
+        .rating-wrapper {
+            width: 100%;
+            max-width: 520px;
+            margin: 40px auto 0;
+            animation: slide-up 0.8s ease;
+        }
+
+        .rating-box {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px) saturate(1.2);
+            -webkit-backdrop-filter: blur(15px) saturate(1.2);
+            padding: 35px 30px;
+            border-radius: var(--radius-md);
+            border: 2px solid transparent;
+            position: relative;
+            transition: all var(--transition-medium);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            cursor: default;
+            width: 100%;
+        }
+
+        .rating-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0055, #0066ff, #00ffaa, #ff0055, #0066ff, #00ffaa);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: calc(var(--radius-md) + 2px);
+            opacity: 1;
+            animation: rgb-border-flow 4s linear infinite;
+        }
+
+        .rating-box:hover {
+            transform: scale(1.01);
+        }
+
+        .rating-box .rating-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            font-size: clamp(36px, 5vw, 48px);
+            cursor: pointer;
+            color: #444;
+            transition: all var(--transition-fast);
+            user-select: none;
+            text-shadow: none;
+            line-height: 1;
+        }
+
+        .star:hover {
+            transform: scale(1.3) rotate(-5deg);
+            color: var(--brand-gold);
+        }
+
+        .star.active {
+            color: var(--brand-gold);
+            text-shadow: 0 0 30px var(--brand-gold-glow);
+            animation: star-pop 0.4s ease;
+        }
+
+        .rating-stats {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 8px;
+            transition: color var(--transition-fast);
+        }
+
+        .rating-stats span {
+            color: var(--text-primary);
+            font-weight: 700;
+            transition: color var(--transition-fast);
+        }
+
+        .rating-stats .highlight {
+            color: var(--brand-gold);
+        }
+
+        .voters-list {
+            margin-top: 14px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: var(--radius-sm);
+            max-height: 85px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .voters-list p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color var(--transition-fast);
+        }
+
+        .voters-list p .voter-name {
+            color: var(--brand-gold);
+            font-weight: 600;
+        }
+
+        .voters-list p .voter-rating {
+            color: var(--brand-gold);
+            font-weight: 700;
+        }
+
+        .voters-list .no-votes {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 13px;
+            background: transparent;
+            padding: 4px 0;
+        }
+
+        .voters-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .voters-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 2px;
+        }
+        .voters-list::-webkit-scrollbar-thumb {
+            background: var(--brand-red);
+            border-radius: 2px;
+        }
+
+        /* ============================================================
+                   SECTION 12: FOOTER
+                   ============================================================ */
+
+        footer {
+            background: var(--bg-primary);
+            padding: 40px 20px 30px;
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: all var(--transition-slow);
+        }
+
+        footer .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        footer .footer-social a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+        }
+
+        footer .footer-social a:hover {
+            color: var(--brand-red);
+            border-color: var(--brand-red);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px var(--brand-red-glow);
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        footer .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--brand-red);
+        }
+
+        footer .footer-copy {
+            font-size: 13px;
+            opacity: 0.6;
+        }
+
+        footer .footer-copy .heart {
+            color: var(--brand-red);
+            display: inline-block;
+            animation: gate-pulse 1.5s ease-in-out infinite;
+        }
+
+        /* ============================================================
+                   SECTION 13: RESPONSIVE DESIGN
+                   ============================================================ */
+
+        @media (max-width: 1024px) {
+            .videos-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+            .youtube-stats-box {
+                right: 16px;
+                padding: 16px 14px;
+                min-width: 110px;
+            }
+            .youtube-stats-box .stat-item .number {
+                font-size: 18px;
+            }
+            .hero-logo {
+                max-width: 450px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stat-box {
+                max-width: 100%;
+                width: 100%;
+                min-width: unset;
+            }
+            .rating-wrapper {
+                max-width: 100%;
+                padding: 0 10px;
+            }
+            .section {
+                padding: 60px 4% 80px;
+            }
+            .hero {
+                padding: 80px 16px 40px;
+            }
+            .hero-logo {
+                max-width: 320px;
+            }
+            .menu-dropdown {
+                right: -5px;
+                min-width: 200px;
+            }
+            .star {
+                font-size: 32px;
+            }
+            .youtube-stats-box {
+                right: 10px;
+                padding: 12px 10px;
+                min-width: 80px;
+            }
+            .youtube-stats-box .stat-item .number {
+                font-size: 14px;
+            }
+            .youtube-stats-box .stat-item .label {
+                font-size: 8px;
+                letter-spacing: 0.3px;
+            }
+            .youtube-stats-box .yt-icon {
+                font-size: 20px;
+            }
+            .subscribe-gate-content {
+                padding: 30px 20px;
+                margin: 0 10px;
+            }
+            .subscribe-gate-content h1 {
+                font-size: 28px;
+            }
+            .subscribe-gate-content .youtube-btn {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+            .videos-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .section-title {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            .section-title::after {
+                width: 50px;
+            }
+            header {
+                padding: 14px 4%;
+            }
+            .logo {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+            .menu-btn {
+                font-size: 26px;
+                padding: 4px 8px;
+            }
+            footer .footer-links {
+                gap: 14px;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 16px;
+                letter-spacing: 1.5px;
+            }
+            .logo .brand-icon {
+                font-size: 20px;
+            }
+            .menu-btn {
+                font-size: 22px;
+                padding: 4px 6px;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+            .hero-logo {
+                max-width: 260px;
+            }
+            .hero p {
+                font-size: 14px;
+            }
+            .star {
+                font-size: 28px;
+                gap: 6px;
+            }
+            .stars {
+                gap: 6px;
+            }
+            .youtube-stats-box {
+                right: 6px;
+                padding: 10px 8px;
+                min-width: 65px;
+            }
+            .youtube-stats-box .stat-item .number {
+                font-size: 12px;
+            }
+            .youtube-stats-box .stat-item .label {
+                font-size: 7px;
+                letter-spacing: 0.2px;
+            }
+            .youtube-stats-box .yt-icon {
+                font-size: 16px;
+            }
+            .subscribe-gate-content {
+                padding: 24px 16px;
+            }
+            .subscribe-gate-content h1 {
+                font-size: 22px;
+            }
+            .subscribe-gate-content p {
+                font-size: 14px;
+            }
+            .subscribe-gate-content .youtube-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                gap: 8px;
+            }
+            .subscribe-gate-content .gate-icon {
+                font-size: 40px;
+            }
+            .btn-rgb-text {
+                font-size: 14px;
+            }
+            .stat-box {
+                padding: 24px 20px;
+            }
+            .stat-box h2 {
+                font-size: 22px;
+            }
+            .rating-box {
+                padding: 24px 16px;
+            }
+            .video-card .video-info {
+                padding: 16px;
+            }
+            .video-card .video-info h3 {
+                font-size: 15px;
+            }
+            .voters-list p {
+                font-size: 11px;
+                padding: 3px 8px;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-red);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            z-index: var(--z-gate);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .skip-link:focus {
+            top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    SKIP LINK - Accessibility
+    ============================================================ -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ============================================================
+    SUBSCRIBE GATE OVERLAY
+    ============================================================ -->
+    <div id="subscribeOverlay" role="dialog" aria-modal="true" aria-label="Subscribe to continue">
+        <div class="subscribe-gate-content">
+            <span class="gate-icon" aria-hidden="true">🎮</span>
+            <h1>PRIME BUNNY</h1>
+            <p>Subscribe to my YouTube channel to unlock full access to the website! 🚀</p>
+            <a href="https://www.youtube.com/@PRIMEBUNNY?sub_confirmation=1" 
+               class="youtube-btn" 
+               target="_blank"
+               rel="noopener noreferrer"
+               onclick="checkSubscription()">
+                <span aria-hidden="true">▶️</span> Subscribe Now
+            </a>
+            <div class="subs-count">
+                🔥 <span id="subCountDisplay" aria-live="polite">0</span> Subscribers
+                <span style="margin:0 8px; color:var(--text-muted);">•</span>
+                👁️ <span id="viewCountDisplay" aria-live="polite">0</span> Views
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    YOUTUBE STATS - FLOATING SIDE BOX
+    ============================================================ -->
+    <aside class="youtube-stats-box" id="statsBox" aria-label="YouTube Live Statistics">
+        <span class="yt-icon" aria-hidden="true">▶️</span>
+        <span class="live-dot" aria-hidden="true"></span>
+        <span style="font-size:9px; color:var(--text-muted); display:block; margin-bottom:4px;">LIVE</span>
+        <div class="stat-item">
+            <span class="number" id="sideSubs" aria-live="polite">0</span>
+            <span class="label">Subscribers</span>
+        </div>
+        <div class="stat-divider" role="separator"></div>
+        <div class="stat-item">
+            <span class="number" id="sideViews" aria-live="polite">0</span>
+            <span class="label">Views</span>
+        </div>
+    </aside>
+
+    <!-- ============================================================
+    AMBIENT BACKGROUND
+    ============================================================ -->
+    <div class="bg-joystick-container" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?q=80&w=1920&auto=format&fit=crop" 
+             alt="Esports Gaming Background" 
+             class="joystick-img" 
+             loading="lazy">
+    </div>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header role="banner">
+        <a href="#" class="logo" aria-label="PRIME BUNNY GAMING Home">
+            <span class="brand-icon" aria-hidden="true">🐰</span>
+            PRIME <span>BUNNY</span>
+        </a>
+        
+        <nav class="menu-container" aria-label="Main navigation">
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false" id="menuButton">
+                <span class="dot" aria-hidden="true">•••</span>
+            </button>
+            
+            <div class="menu-dropdown" id="menuDropdown" role="menu">
+                <a href="#" class="menu-item" role="menuitem" onclick="closeMenu()">
+                    <span class="icon" aria-hidden="true">🏠</span> Home
+                </a>
+                
+                <div class="menu-item" onclick="toggleLanguageSubmenu(event)" role="menuitem" style="justify-content: space-between; cursor: pointer;">
+                    <span><span class="icon" aria-hidden="true">🌐</span> Language</span>
+                    <span style="font-size: 12px; color: var(--text-muted);" aria-hidden="true">▾</span>
+                </div>
+                <div class="lang-submenu" id="langSubmenu" role="menu">
+                    <button class="menu-item" role="menuitem" onclick="setLanguage('Hindi')">
+                        <span class="icon" aria-hidden="true">🇮🇳</span> Hindi 
+                        <span class="check" id="langHindi" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="menu-item" role="menuitem" onclick="setLanguage('Urdu')">
+                        <span class="icon" aria-hidden="true">🇵🇰</span> Urdu 
+                        <span class="check" id="langUrdu" style="display:none;" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="menu-item" role="menuitem" onclick="setLanguage('English')">
+                        <span class="icon" aria-hidden="true">🇬🇧</span> English 
+                        <span class="check" id="langEnglish" style="display:none;" aria-hidden="true">✓</span>
+                    </button>
+                </div>
+                
+                <a href="#" class="menu-item" role="menuitem" onclick="closeMenu()">
+                    <span class="icon" aria-hidden="true">🖼️</span> Gaming Wallpapers
+                    <span class="badge">New</span>
+                </a>
+                
+                <a href="#" class="menu-item" role="menuitem" onclick="closeMenu()">
+                    <span class="icon" aria-hidden="true">📱</span> Contact Us
+                </a>
+                
+                <div class="menu-divider" role="separator"></div>
+                
+                <div class="toggle-container">
+                    <span><span class="icon" aria-hidden="true">🌓</span> Dark Mode</span>
+                    <div class="toggle-switch active" id="themeToggle" onclick="toggleTheme()" role="button" tabindex="0" aria-label="Toggle dark mode">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main id="main-content">
+
+        <!-- ============================================================
+        HERO SECTION
+        ============================================================ -->
+        <section class="hero" aria-label="Hero banner">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200' viewBox='0 0 600 200'%3E%3Crect width='600' height='200' fill='%230d0d13' rx='12'/%3E%3Ctext x='50' y='130' font-family='Inter, sans-serif' font-size='64' font-weight='900' fill='%23ff3344'%3EPRIME%3C/text%3E%3Ctext x='280' y='130' font-family='Inter, sans-serif' font-size='64' font-weight='900' fill='%23ffffff'%3EBUNNY%3C/text%3E%3Ctext x='50' y='175' font-family='Inter, sans-serif' font-size='20' fill='%23a5a5cc'%3EGAMING %26 ESPORTS%3C/text%3E%3C/svg%3E"
+                 alt="PRIME BUNNY GAMING Logo" 
+                 class="hero-logo"
+                 width="600"
+                 height="200"
+                 loading="eager">
+            
+            <h1>PRIME BUNNY GAMING</h1>
+            <p id="heroText">Home of Insane Highlights, Free Fire Montages, and Ultimate Gaming Tournaments.</p>
+            
+            <a href="#videos" class="btn-rgb-text" id="watchBtn">
+                Watch Latest Videos <span aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <!-- ============================================================
+        VIDEO LIBRARY SECTION
+        ============================================================ -->
+        <section class="section" id="videos" aria-label="Video library">
+            <h2 class="section-title" id="videoHeading">Latest <span>Montages</span> &amp; Content</h2>
+            
+            <div class="videos-grid">
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                loading="lazy"
+                                title="PRIME BUNNY Gameplay Highlights Video"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge">🎬 New</span>
+                        <h3 id="video1Title">PRIME BUNNY Gameplay Highlights</h3>
+                        <div class="video-meta">
+                            <span>👁️ 12.5K views</span>
+                            <span>👍 1.2K likes</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                loading="lazy"
+                                title="Insane Headshot Montage Video"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge">🔥 Trending</span>
+                        <h3 id="video2Title">Insane Headshot Montage | PRIME BUNNY</h3>
+                        <div class="video-meta">
+                            <span>👁️ 8.7K views</span>
+                            <span>👍 856 likes</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                loading="lazy"
+                                title="Free Fire Tournament Highlights Video"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge">🏆 Tournament</span>
+                        <h3 id="video3Title">Free Fire Tournament Highlights</h3>
+                        <div class="video-meta">
+                            <span>👁️ 15.2K views</span>
+                            <span>👍 2.1K likes</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        STATS & RATING SECTION
+        ============================================================ -->
+        <section class="section" aria-label="Channel statistics and rating">
+            <h2 class="section-title" id="statsHeading">Channel <span>Statistics</span></h2>
+            
+            <div class="stats-container">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-icon" aria-hidden="true">🎯</span>
+                        <h2 id="stat1Title">PRIME BUNNY</h2>
+                        <p id="stat1Sub">In-Game Identity</p>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <span class="stat-icon" aria-hidden="true">📺</span>
+                        <h2 id="stat2Title">PRIME BUNNY</h2>
+                        <p id="stat2Sub">Official Channel</p>
+                    </div>
+                </div>
+                
+                <div class="rating-wrapper">
+                    <div class="rating-box" id="ratingBox">
+                        <div class="rating-label" id="rateLabel">⭐ Rate Our Website</div>
+                        <div class="stars" id="starsContainer" role="group" aria-label="Rating stars">
+                            <span class="star" data-value="1" onclick="rateStar(1)" role="button" tabindex="0" aria-label="Rate 1 star">★</span>
+                            <span class="star" data-value="2" onclick="rateStar(2)" role="button" tabindex="0" aria-label="Rate 2 stars">★</span>
+                            <span class="star" data-value="3" onclick="rateStar(3)" role="button" tabindex="0" aria-label="Rate 3 stars">★</span>
+                            <span class="star" data-value="4" onclick="rateStar(4)" role="button" tabindex="0" aria-label="Rate 4 stars">★</span>
+                            <span class="star" data-value="5" onclick="rateStar(5)" role="button" tabindex="0" aria-label="Rate 5 stars">★</span>
+                        </div>
+                        <div class="rating-stats">
+                            Average: <span id="avgRating" aria-live="polite">0.0</span> ★ 
+                            <span class="highlight">|</span> 
+                            Votes: <span id="totalVotes" aria-live="polite">0</span>
+                        </div>
+                        <div class="voters-list" id="votersList" aria-live="polite">
+                            <p class="no-votes">Be the first to vote! 🎮</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer role="contentinfo">
+        <div class="footer-social">
+            <a href="#" aria-label="YouTube"><span aria-hidden="true">▶️</span></a>
+            <a href="#" aria-label="Instagram"><span aria-hidden="true">📸</span></a>
+            <a href="#" aria-label="Twitter"><span aria-hidden="true">🐦</span></a>
+            <a href="#" aria-label="Discord"><span aria-hidden="true">💬</span></a>
+            <a href="#" aria-label="TikTok"><span aria-hidden="true">🎵</span></a>
+        </div>
+        
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+            <a href="#">Support</a>
+        </div>
+        
+        <div class="footer-copy">
+            &copy; 2026 <span style="color: var(--brand-red); font-weight: 700;">PRIME BUNNY</span> GAMING. 
+            All Rights Reserved. 
+            Made with <span class="heart" aria-hidden="true">❤️</span>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JAVASCRIPT - Complete Functionality
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // 1. SUBSCRIBE GATE SYSTEM
+        // ============================================================
+        function checkSubscription() {
+            localStorage.setItem('primeBunnySubscribed', 'true');
+            setTimeout(() => {
+                document.getElementById('subscribeOverlay').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                document.body.style.height = 'auto';
+            }, 1500);
+        }
+
+        function checkIfSubscribed() {
+            const subscribed = localStorage.getItem('primeBunnySubscribed');
+            if (subscribed === 'true') {
+                document.getElementById('subscribeOverlay').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                document.body.style.height = 'auto';
+            } else {
+                document.body.style.overflow = 'hidden';
+                document.body.style.height = '100vh';
+            }
+        }
+
+        // ============================================================
+        // 2. YOUTUBE STATS - SIMULATED LIVE GROWTH
+        // ============================================================
+        let currentSubs = 12500;
+        let currentViews = 450000;
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function updateStats() {
+            currentSubs += Math.floor(Math.random() * 3) + 1;
+            currentViews += Math.floor(Math.random() * 80) + 30;
+
+            const subDisplay = formatNumber(currentSubs);
+            const viewDisplay = formatNumber(currentViews);
+
+            document.getElementById('subCountDisplay').textContent = subDisplay;
+            document.getElementById('viewCountDisplay').textContent = viewDisplay;
+            document.getElementById('sideSubs').textContent = subDisplay;
+            document.getElementById('sideViews').textContent = viewDisplay;
+        }
+
+        setInterval(updateStats, 3000);
+
+        // ============================================================
+        // 3. HEADER SCROLL EFFECT
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // 4. MENU FUNCTIONS
+        // ============================================================
+        function toggleMenu() {
+            const dropdown = document.getElementById('menuDropdown');
+            const button = document.getElementById('menuButton');
+            const isOpen = dropdown.classList.toggle('open');
+            button.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeMenu() {
+            document.getElementById('menuDropdown').classList.remove('open');
+            document.getElementById('langSubmenu').classList.remove('open');
+            document.getElementById('menuButton').setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleLanguageSubmenu(event) {
+            event.stopPropagation();
+            document.getElementById('langSubmenu').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            const menu = document.querySelector('.menu-container');
+            if (!menu.contains(e.target)) {
+                document.getElementById('menuDropdown').classList.remove('open');
+                document.getElementById('langSubmenu').classList.remove('open');
+                document.getElementById('menuButton').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ============================================================
+        // 5. LANGUAGE SYSTEM
+        // ============================================================
+        let currentLanguage = 'English';
+
+        const translations = {
+            'Hindi': {
+                heroText: 'शानदार हाइलाइट्स, फ्री फायर मोंटाज और अल्टीमेट गेमिंग टूर्नामेंट का घर।',
+                watchBtn: 'नवीनतम वीडियो देखें',
+                videoHeading: 'नवीनतम <span>मोंटाज</span> और सामग्री',
+                video1Title: 'प्राइम बनी गेमप्ले हाइलाइट्स',
+                video2Title: 'धांसू हेडशॉट मोंटाज | प्राइम बनी',
+                video3Title: 'फ्री फायर टूर्नामेंट हाइलाइट्स',
+                statsHeading: 'चैनल <span>आंकड़े</span>',
+                stat1Sub: 'गेम में पहचान',
+                stat2Sub: 'आधिकारिक चैनल',
+                rateLabel: '⭐ हमारी वेबसाइट को रेट करें',
+                noVotes: 'पहले वोट करें! 🎮'
+            },
+            'Urdu': {
+                heroText: 'شاندار ہائی لائٹس، فری فائر مونٹیجز اور الٹیمیٹ گیمنگ ٹورنامنٹس کا گھر۔',
+                watchBtn: 'تازہ ترین ویڈیوز دیکھیں',
+                videoHeading: 'تازہ ترین <span>مونٹیجز</span> اور مواد',
+                video1Title: 'پرائم بنی گیم پلے ہائی لائٹس',
+                video2Title: 'شاندار ہیڈشاٹ مونٹیج | پرائم بنی',
+                video3Title: 'فری فائر ٹورنامنٹ ہائی لائٹس',
+                statsHeading: 'چینل <span>اعداد و شمار</span>',
+                stat1Sub: 'گیم میں شناخت',
+                stat2Sub: 'آفیشل چینل',
+                rateLabel: '⭐ ہماری ویب سائٹ کو ریٹ کریں',
+                noVotes: 'پہلے ووٹ کریں! 🎮'
+            },
+            'English': {
+                heroText: 'Home of Insane Highlights, Free Fire Montages, and Ultimate Gaming Tournaments.',
+                watchBtn: 'Watch Latest Videos',
+                videoHeading: 'Latest <span>Montages</span> &amp; Content',
+                video1Title: 'PRIME BUNNY Gameplay Highlights',
+                video2Title: 'Insane Headshot Montage | PRIME BUNNY',
+                video3Title: 'Free Fire Tournament Highlights',
+                statsHeading: 'Channel <span>Statistics</span>',
+                stat1Sub: 'In-Game Identity',
+                stat2Sub: 'Official Channel',
+                rateLabel: '⭐ Rate Our Website',
+                noVotes: 'Be the first to vote! 🎮'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            const t = translations[lang];
+            
+            document.getElementById('heroText').textContent = t.heroText;
+            document.getElementById('watchBtn').innerHTML = t.watchBtn + ' <span aria-hidden="true">→</span>';
+            document.getElementById('videoHeading').innerHTML = t.videoHeading;
+            document.getElementById('video1Title').textContent = t.video1Title;
+            document.getElementById('video2Title').textContent = t.video2Title;
+            document.getElementById('video3Title').textContent = t.video3Title;
+            document.getElementById('statsHeading').innerHTML = t.statsHeading;
+            document.getElementById('stat1Sub').textContent = t.stat1Sub;
+            document.getElementById('stat2Sub').textContent = t.stat2Sub;
+            document.getElementById('rateLabel').textContent = t.rateLabel;
+            
+            const noVotesEl = document.querySelector('.no-votes');
+            if (noVotesEl) {
+                noVotesEl.textContent = t.noVotes;
+            }
+
+            document.querySelectorAll('.lang-submenu .check').forEach(el => el.style.display = 'none');
+            const checkEl = document.getElementById('lang' + lang);
+            if (checkEl) checkEl.style.display = 'inline';
+
+            closeMenu();
+        }
+
+        // ============================================================
+        // 6. THEME TOGGLE
+        // ============================================================
+        function toggleTheme() {
+            const toggle = document.getElementById('themeToggle');
+            toggle.classList.toggle('active');
+            document.body.classList.toggle('light-mode');
+            localStorage.setItem('primeBunnyTheme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('primeBunnyTheme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeToggle').classList.remove('active');
+            } else {
+                document.body.classList.remove('light-mode');
+                document.getElementById('themeToggle').classList.add('active');
+            }
+        }
+
+        // ============================================================
+        // 7. STAR RATING SYSTEM
+        // ============================================================
+        let ratings = [];
+        let voters = [];
+
+        function loadRatingData() {
+            const saved = localStorage.getItem('primeBunnyRatings');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    ratings = data.ratings || [];
+                    voters = data.voters || [];
+                } catch(e) {
+                    ratings = [];
+                    voters = [];
+                }
+            }
+        }
+
+        function saveRatingData() {
+            localStorage.setItem('primeBunnyRatings', JSON.stringify({
+                ratings: ratings,
+                voters: voters
+            }));
+        }
+
+        function updateRatingUI() {
+            const total = ratings.length;
+            const avg = total > 0 ? (ratings.reduce((a, b) => a + b, 0) / total) : 0;
+            
+            document.getElementById('avgRating').textContent = avg.toFixed(1);
+            document.getElementById('totalVotes').textContent = total;
+
+            const stars = document.querySelectorAll('.star');
+            const roundedAvg = Math.round(avg);
+            stars.forEach((star, index) => {
+                if (index < roundedAvg) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+
+            const votersList = document.getElementById('votersList');
+            const t = translations[currentLanguage];
+            
+            if (voters.length === 0) {
+                votersList.innerHTML = `<p class="no-votes">${t.noVotes}</p>`;
+            } else {
+                const recentVoters = [...voters].reverse().slice(0, 5);
+                votersList.innerHTML = recentVoters.map(v => 
+                    `<p>⭐ <span class="voter-name">${v.name}</span> gave <span class="voter-rating">${v.rating}★</span></p>`
+                ).join('');
+            }
+        }
+
+        function rateStar(value) {
+            let voterName = prompt('Enter your gamertag/name to vote:', 'Gamer_' + Math.floor(Math.random() * 1000));
+            
+            if (voterName === null) {
+                voterName = 'Anonymous_' + Math.floor(Math.random() * 1000);
+            } else if (voterName.trim() === '') {
+                voterName = 'Gamer_' + Math.floor(Math.random() * 1000);
+            } else {
+                voterName = voterName.trim();
+            }
+
+            ratings.push(value);
+            voters.push({ name: voterName, rating: value });
+            
+            saveRatingData();
+            updateRatingUI();
+
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < value) {
+                    star.classList.add('active');
+                    star.style.animation = 'none';
+                    setTimeout(() => star.style.animation = 'star-pop 0.4s ease', 10);
+                }
+            });
+
+            const ratingBox = document.getElementById('ratingBox');
+            ratingBox.style.borderColor = '#ffd700';
+            ratingBox.style.boxShadow = '0 0 50px rgba(255, 215, 0, 0.3)';
+            setTimeout(() => {
+                ratingBox.style.borderColor = 'transparent';
+                ratingBox.style.boxShadow = 'none';
+            }, 1200);
+        }
+
+        // Keyboard accessibility for stars
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const value = parseInt(this.getAttribute('data-value'));
+                    rateStar(value);
+                }
+            });
+        });
+
+        // ============================================================
+        // 8. INITIALIZE
+        // ============================================================
+        function init() {
+            checkIfSubscribed();
+            loadTheme();
+            loadRatingData();
+            updateRatingUI();
+            updateStats();
+            document.getElementById('langEnglish').style.display = 'inline';
+            
+            console.log('🔥 PRIME BUNNY GAMING - Professional Version Loaded!');
+            console.log('📺 Subscribe Gate: ' + (localStorage.getItem('primeBunnySubscribed') === 'true' ? 'Subscribed' : 'Waiting'));
+            console.log('🌓 Theme: ' + (document.body.classList.contains('light-mode') ? 'Light' : 'Dark'));
+            console.log('📊 Total Votes: ' + ratings.length);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
